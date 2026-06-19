@@ -8,7 +8,7 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="logo">RSPN</div>
+    <a class="logo" href="index.html">RSPN</a>
     <nav>
       <a href="#ple">PLEs</a>
       <a href="#tko">TKO Live</a>
@@ -17,26 +17,16 @@
     </nav>
   </header>
 
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="hero-content">
       <p class="eyebrow">Featured Event</p>
-      <h1>TKO Freedom 250</h1>
-      <p>Live from the South Lawn of the White House. Watch the biggest RSPN special event anytime.</p>
-      <button onclick="openPlayer('REPLACE_VIDEO_ID', 'TKO Freedom 250')">▶ Watch Now</button>
+      <h1 id="heroTitle">TKO Freedom 250</h1>
+      <p id="heroDesc">Live from the South Lawn of the White House. Watch the biggest RSPN special event anytime.</p>
+      <a id="heroButton" class="watch-button" href="watch.html?v=REPLACE_VIDEO_ID&title=TKO%20Freedom%20250">▶ Watch Now</a>
     </div>
   </section>
 
   <main id="content"></main>
-
-  <div id="playerModal" class="modal hidden">
-    <div class="modal-box">
-      <button class="close" onclick="closePlayer()">×</button>
-      <h2 id="playerTitle"></h2>
-      <div class="video-wrap">
-        <iframe id="playerFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      </div>
-    </div>
-  </div>
 
   <script src="app.js"></script>
 </body>

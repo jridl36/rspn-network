@@ -1,39 +1,23 @@
-const shows = [
-  {
-    id: "ple",
-    title: "Premium Live Events",
-    items: [
-      { title: "TKO Backlash 2026", desc: "July 18 special event", videoId: "X3lewbqqw9w" },
-      { title: "Money in the Bank", desc: "London, UK", videoId: "REPLACE_VIDEO_ID" },
-      { title: "Legacy", desc: "Queensland, Australia", videoId: "REPLACE_VIDEO_ID" }
-    ]
-  },
-  {
-    id: "tko",
-    title: "TKO Live",
-    items: [
-      { title: "TKO Live: Fort Wayne", desc: "House show replay", videoId: "REPLACE_VIDEO_ID" },
-      { title: "Empire State Showdown", desc: "MSG special", videoId: "REPLACE_VIDEO_ID" }
-    ]
-  },
-  {
-    id: "erw",
-    title: "ERW",
-    items: [
-      { title: "Winter Is Coming", desc: "Live from Switzerland", videoId: "REPLACE_VIDEO_ID" },
-      { title: "ERW Live", desc: "Weekly episode", videoId: "REPLACE_VIDEO_ID" }
-    ]
-  },
-  {
-    id: "wsw",
-    title: "WSW",
-    items: [
-      { title: "Megamania Tour", desc: "Tour special", videoId: "REPLACE_VIDEO_ID" }
-    ]
-  }
-];
+function youtubeThumb(videoId) {
+  if (!videoId || videoId === "REPLACE_VIDEO_ID") return "";
+  return `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+}
+
+function watchUrl(item) {
+  return `watch.html?v=${encodeURIComponent(item.videoId)}&title=${encodeURIComponent(item.title)}&desc=${encodeURIComponent(item.desc)}`;
+}
 
 const content = document.getElementById("content");
+const featured = shows[0].items[0];
+const featuredThumb = youtubeThumb(featured.videoId);
+
+if (featuredThumb) {
+  document.getElementById("hero").style.backgroundImage = `linear-gradient(to top, #080808 5%, rgba(0,0,0,.25)), linear-gradient(to right, rgba(0,0,0,.9), rgba(0,0,0,.2)), url('${featuredThumb}')`;
+}
+
+document.getElementById("heroTitle").textContent = featured.title;
+document.getElementById("heroDesc").textContent = featured.desc;
+document.getElementById("heroButton").href = watchUrl(featured);
 
 shows.forEach(category => {
   const section = document.createElement("section");
@@ -43,27 +27,22 @@ shows.forEach(category => {
   section.innerHTML = `
     <h2>${category.title}</h2>
     <div class="row">
-      ${category.items.map(item => `
-        <div class="card" onclick="openPlayer('${item.videoId}', '${item.title.replaceAll("'", "\\'")}')">
-          <div class="poster">${item.title}</div>
-          <div class="card-body">
-            <h3>${item.title}</h3>
-            <p>${item.desc}</p>
-          </div>
-        </div>
-      `).join("")}
+      ${category.items.map(item => {
+        const thumb = youtubeThumb(item.videoId);
+        return `
+          <a class="card" href="${watchUrl(item)}">
+            <div class="poster ${thumb ? "has-thumb" : ""}" ${thumb ? `style="background-image:url('${thumb}')"` : ""}>
+              ${thumb ? "" : item.title}
+              <span class="play-badge">▶</span>
+            </div>
+            <div class="card-body">
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+            </div>
+          </a>
+        `;
+      }).join("")}
     </div>
   `;
   content.appendChild(section);
 });
-
-function openPlayer(videoId, title) {
-  document.getElementById("playerTitle").textContent = title;
-  document.getElementById("playerFrame").src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
-  document.getElementById("playerModal").classList.remove("hidden");
-}
-
-function closePlayer() {
-  document.getElementById("playerFrame").src = "";
-  document.getElementById("playerModal").classList.add("hidden");
-}

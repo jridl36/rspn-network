@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watch | RSPN Network</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar solid">
+    <a class="logo" href="index.html">RSPN</a>
+    <nav>
+      <a href="index.html#ple">PLEs</a>
+      <a href="index.html#tko">TKO Live</a>
+      <a href="index.html#erw">ERW</a>
+      <a href="index.html#wsw">WSW</a>
+    </nav>
+  </header>
+
+  <main class="watch-page">
+    <a class="back-link" href="index.html">← Back to RSPN</a>
+    <h1 id="watchTitle">Now Playing</h1>
+    <p id="watchDesc"></p>
+
+    <div class="video-wrap big-player">
+      <iframe id="playerFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="watch.js"></script>
+</body>
+</html>
