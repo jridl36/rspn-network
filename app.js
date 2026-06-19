@@ -3,7 +3,7 @@ const shows = [
     id: "ple",
     title: "Premium Live Events",
     items: [
-      { title: "TKO Freedom 250", desc: "July 18 special event", videoId: "REPLACE_VIDEO_ID" },
+      { title: "TKO Backlash 2026", desc: "July 18 special event", videoId: "X3lewbqqw9w" },
       { title: "Money in the Bank", desc: "London, UK", videoId: "REPLACE_VIDEO_ID" },
       { title: "Legacy", desc: "Queensland, Australia", videoId: "REPLACE_VIDEO_ID" }
     ]
